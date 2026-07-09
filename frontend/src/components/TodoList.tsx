@@ -75,8 +75,8 @@ const TodoList = () => {
       if (todo) {
         todo.isCompleted = updated.isCompleted;
       }
-
-      setTodos(todos);
+      const data = await fetchTodos();
+      setTodos(data);
     } catch (error) {
       console.log("Error at toggling todo");
     }
