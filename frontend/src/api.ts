@@ -1,6 +1,6 @@
 import axios from "axios";
 
-export const API_URL = "http://localhost:3000/todos";
+export const API_URL = "http://localhost:5000/todos";
 
 export interface Todo {
   id: number;
