@@ -11,6 +11,7 @@ export const getTodos = async (req: Request, res: Response) => {
   } catch (error) {
     return res.json({"message":"Error fetching todos"});
   }
+  
 };
 
 export const getTodo = async (req: Request, res: Response) => {
