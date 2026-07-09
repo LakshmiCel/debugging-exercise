@@ -15,33 +15,41 @@ const TodoList = () => {
   const [newTitle, setNewTitle] = useState("");
   const [searchQuery, setSearchQuery] = useState("");
   const [searchResults, setSearchResults] = useState<Todo[] | null>(null);
-  const [stats, setStats] = useState<{ total: number; completed: number; pending: number } | null>(null);
+  const [stats, setStats] = useState<{
+    total: number;
+    completed: number;
+    pending: number;
+  } | null>(null);
 
   useEffect(() => {
     const loadTodos = async () => {
       const data = await fetchTodos();
       setTodos(data);
     };
-
-    loadTodos();
-  }, [todos]);
-
-  useEffect(() => {
     const loadStats = async () => {
       const data = await getStats();
       setStats(data);
     };
     loadStats();
-  }, [todos]);
+    loadTodos();
+  }, []);
+
+  // useEffect(() => {
+  //   const loadStats = async () => {
+  //     const data = await getStats();
+  //     setStats(data);
+  //   };
+  //   loadStats();
+  // }, [todos]);
 
   const handleSearch = async () => {
     try {
       if (!searchQuery.trim()) {
-      setSearchResults(null);
-      return;
-    }
-    const results = await searchTodosApi(searchQuery);
-    setSearchResults(results);
+        setSearchResults(null);
+        return;
+      }
+      const results = await searchTodosApi(searchQuery);
+      setSearchResults(results);
     } catch (error) {
       console.log("Error at handle search");
     }
@@ -50,10 +58,10 @@ const TodoList = () => {
   const handleAdd = async () => {
     try {
       if (!newTitle.trim()) return;
-    await createTodo(newTitle);
-    setNewTitle("");
-    const data = await fetchTodos();
-    setTodos(data);
+      await createTodo(newTitle);
+      setNewTitle("");
+      const data = await fetchTodos();
+      setTodos(data);
     } catch (error) {
       console.log("Error at adding todo");
     }
@@ -63,12 +71,12 @@ const TodoList = () => {
     try {
       const updated = await toggleTodo(id);
 
-    const todo = todos.find((t) => t.id === id);
-    if (todo) {
-      todo.isCompleted = updated.isCompleted;
-    }
+      const todo = todos.find((t) => t.id === id);
+      if (todo) {
+        todo.isCompleted = updated.isCompleted;
+      }
 
-    setTodos(todos);
+      setTodos(todos);
     } catch (error) {
       console.log("Error at toggling todo");
     }
@@ -77,8 +85,8 @@ const TodoList = () => {
   const handleDelete = async (id: number) => {
     try {
       await deleteTodo(id);
-    const data = await fetchTodos();
-    setTodos(data);
+      const data = await fetchTodos();
+      setTodos(data);
     } catch (error) {
       console.log("Error at delete todo");
     }
@@ -87,9 +95,9 @@ const TodoList = () => {
   const handleClearCompleted = async () => {
     try {
       const completedIds = todos.filter((t) => t.isCompleted).map((t) => t.id);
-    await clearCompletedApi(completedIds);
-    const data = await fetchTodos();
-    setTodos(data);
+      await clearCompletedApi(completedIds);
+      const data = await fetchTodos();
+      setTodos(data);
     } catch (error) {
       console.log("Error at clear completed todo");
     }
@@ -122,28 +130,35 @@ const TodoList = () => {
       </div>
 
       {stats && (
-        <div style={{ marginBottom: "1rem", fontSize: "0.9rem", color: "#666" }}>
-          Total: {stats.total} | Completed: {stats.completed} | Pending: {stats.pending}
+        <div
+          style={{ marginBottom: "1rem", fontSize: "0.9rem", color: "#666" }}
+        >
+          Total: {stats.total} | Completed: {stats.completed} | Pending:{" "}
+          {stats.pending}
         </div>
       )}
 
       {/* {displayedTodos.length === 0 && <p>No tasks yet.</p>} */}
 
       <ul>
-        {displayedTodos?.length > 0 ? displayedTodos.map((todo, index) => (
-          <li key={index}>
-            <span
-              style={{
-                textDecoration: todo.isCompleted ? "line-through" : "none",
-                marginRight: "1rem",
-              }}
-            >
-              {todo.title}
-            </span>
-            <button onClick={handleToggle(todo.id)}>Toggle</button>
-            <button onClick={handleDelete(todo.id)}>Delete</button>
-          </li>
-        )) : <p>No tasks yet.</p>}
+        {displayedTodos?.length > 0 ? (
+          displayedTodos.map((todo, index) => (
+            <li key={index}>
+              <span
+                style={{
+                  textDecoration: todo.isCompleted ? "line-through" : "none",
+                  marginRight: "1rem",
+                }}
+              >
+                {todo.title}
+              </span>
+              <button onClick={handleToggle(todo.id)}>Toggle</button>
+              <button onClick={handleDelete(todo.id)}>Delete</button>
+            </li>
+          ))
+        ) : (
+          <p>No tasks yet.</p>
+        )}
       </ul>
 
       {stats && stats.completed > 0 && (
