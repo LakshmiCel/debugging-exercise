@@ -6,7 +6,7 @@ const todoRepository = AppDataSource.getRepository(Todo);
 
 export const getTodos = async (req: Request, res: Response) => {
   try {
-    const todos = todoRepository.find();
+    const todos =await todoRepository.find();
     res.json(todos);
   } catch (error) {
     return res.json({"message":"Error fetching todos"});
