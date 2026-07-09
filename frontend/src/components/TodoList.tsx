@@ -107,10 +107,10 @@ const TodoList = () => {
         </div>
       )}
 
-      {displayedTodos.length === 0 && <p>No tasks yet.</p>}
+      {/* {displayedTodos.length === 0 && <p>No tasks yet.</p>} */}
 
       <ul>
-        {displayedTodos.map((todo, index) => (
+        {displayedTodos?.length > 0 ? displayedTodos.map((todo, index) => (
           <li key={index}>
             <span
               style={{
@@ -123,7 +123,7 @@ const TodoList = () => {
             <button onClick={handleToggle(todo.id)}>Toggle</button>
             <button onClick={handleDelete(todo.id)}>Delete</button>
           </li>
-        ))}
+        )) : <p>No tasks yet.</p>}
       </ul>
 
       {stats && stats.completed > 0 && (

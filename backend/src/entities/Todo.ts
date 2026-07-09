@@ -1,16 +1,16 @@
-import { Entity, PrimaryColumn, Column } from "typeorm";
+import { Entity, PrimaryGeneratedColumn, Column } from "typeorm";
 
 @Entity()
 export class Todo {
-  @PrimaryColumn()
-  id: number;
+  @PrimaryGeneratedColumn()
+  id!: number;
 
   @Column()
-  title: string;
+  title!: string;
 
   @Column()
-  isCompleted: boolean;
+  isCompleted!: boolean;
 
   @Column()
-  createdAt: Date;
+  createdAt!: Date;
 }
