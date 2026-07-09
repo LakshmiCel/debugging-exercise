@@ -152,8 +152,8 @@ const TodoList = () => {
               >
                 {todo.title}
               </span>
-              <button onClick={handleToggle(todo.id)}>Toggle</button>
-              <button onClick={handleDelete(todo.id)}>Delete</button>
+              <button onClick={()=>handleToggle(todo.id)}>Toggle</button>
+              <button onClick={()=>handleDelete(todo.id)}>Delete</button>
             </li>
           ))
         ) : (
