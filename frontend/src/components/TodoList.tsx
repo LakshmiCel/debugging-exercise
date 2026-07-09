@@ -35,24 +35,33 @@ const TodoList = () => {
   }, [todos]);
 
   const handleSearch = async () => {
-    if (!searchQuery.trim()) {
+    try {
+      if (!searchQuery.trim()) {
       setSearchResults(null);
       return;
     }
     const results = await searchTodosApi(searchQuery);
     setSearchResults(results);
+    } catch (error) {
+      console.log("Error at handle search");
+    }
   };
 
   const handleAdd = async () => {
-    if (!newTitle.trim()) return;
+    try {
+      if (!newTitle.trim()) return;
     await createTodo(newTitle);
     setNewTitle("");
     const data = await fetchTodos();
     setTodos(data);
+    } catch (error) {
+      console.log("Error at adding todo");
+    }
   };
 
   const handleToggle = async (id: number) => {
-    const updated = await toggleTodo(id);
+    try {
+      const updated = await toggleTodo(id);
 
     const todo = todos.find((t) => t.id === id);
     if (todo) {
@@ -60,19 +69,30 @@ const TodoList = () => {
     }
 
     setTodos(todos);
+    } catch (error) {
+      console.log("Error at toggling todo");
+    }
   };
 
   const handleDelete = async (id: number) => {
-    await deleteTodo(id);
+    try {
+      await deleteTodo(id);
     const data = await fetchTodos();
     setTodos(data);
+    } catch (error) {
+      console.log("Error at delete todo");
+    }
   };
 
   const handleClearCompleted = async () => {
-    const completedIds = todos.filter((t) => t.isCompleted).map((t) => t.id);
+    try {
+      const completedIds = todos.filter((t) => t.isCompleted).map((t) => t.id);
     await clearCompletedApi(completedIds);
     const data = await fetchTodos();
     setTodos(data);
+    } catch (error) {
+      console.log("Error at clear completed todo");
+    }
   };
 
   const displayedTodos = searchResults ?? todos;
