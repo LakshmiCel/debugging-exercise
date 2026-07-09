@@ -11,7 +11,7 @@ export interface Todo {
 export const fetchTodos = async (): Promise<any> => {
   try {
     const response = await axios.get(API_URL);
-  return response;
+  return response?.data;
   } catch (error) {
     console.log("Error at fetching todos");
   }
