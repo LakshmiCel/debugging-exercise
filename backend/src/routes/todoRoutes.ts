@@ -13,9 +13,10 @@ import {
 const router = Router();
 
 router.get("/", getTodos);
-router.get("/:id", getTodo);
-router.get("/stats", getStats);
 router.get("/search", searchTodos);
+router.get("/stats", getStats);
+
+router.get("/:id", getTodo);
 router.post("/", createTodo);
 router.put("/:id", updateTodo);
 router.patch("/:id", toggleTodo);
