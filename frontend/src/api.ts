@@ -1,6 +1,6 @@
 import axios from "axios";
 
-export const API_URL = "http://localhost:3000/todos";
+export const API_URL = "http://localhost:5000/todos";
 
 export interface Todo {
   id: number;
@@ -9,13 +9,21 @@ export interface Todo {
 }
 
 export const fetchTodos = async (): Promise<any> => {
-  const response = await axios.get(API_URL);
-  return response;
+  try {
+    const response = await axios.get(API_URL);
+    return response.data;
+  } catch (error) {
+    console.log(error);
+  }
 };
 
 export const createTodo = async (title: string) => {
-  const response = await axios.post(API_URL, { title });
+  try {
+    const response = await axios.post(API_URL,{ title });
   return response.data;
+  } catch (error) {
+    console.log(error);
+  }
 };
 
 export const toggleTodo = async (id: number) => {
@@ -29,8 +37,13 @@ export const searchTodosApi = async (query: string) => {
 };
 
 export const getStats = async () => {
-  const response = await axios.get(`${API_URL}/stats`);
+  try {
+    const response = await axios.get(`${API_URL}/stats`);
+    // console.log(response.data);
   return response.data;
+  } catch (error) {
+    console.log(error);
+  }
 };
 
 export const clearCompletedApi = async (completedIds: number[]) => {

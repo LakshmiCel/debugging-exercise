@@ -22,17 +22,22 @@ const TodoList = () => {
       const data = await fetchTodos();
       setTodos(data);
     };
-
-    loadTodos();
-  }, [todos]);
-
-  useEffect(() => {
     const loadStats = async () => {
       const data = await getStats();
       setStats(data);
     };
     loadStats();
-  }, [todos]);
+
+    loadTodos();
+  }, []);
+
+  // useEffect(() => {
+  //   const loadStats = async () => {
+  //     const data = await getStats();
+  //     setStats(data);
+  //   };
+  //   loadStats();
+  // }, [todos]);
 
   const handleSearch = async () => {
     if (!searchQuery.trim()) {
@@ -58,7 +63,6 @@ const TodoList = () => {
     if (todo) {
       todo.isCompleted = updated.isCompleted;
     }
-
     setTodos(todos);
   };
 
@@ -107,10 +111,10 @@ const TodoList = () => {
         </div>
       )}
 
-      {displayedTodos.length === 0 && <p>No tasks yet.</p>}
+      {displayedTodos?.length === 0 && <p>No tasks yet.</p>}
 
       <ul>
-        {displayedTodos.map((todo, index) => (
+        {displayedTodos?.length>0 ? displayedTodos.map((todo, index) => (
           <li key={index}>
             <span
               style={{
@@ -120,10 +124,10 @@ const TodoList = () => {
             >
               {todo.title}
             </span>
-            <button onClick={handleToggle(todo.id)}>Toggle</button>
-            <button onClick={handleDelete(todo.id)}>Delete</button>
+            <button onClick={()=>handleToggle(todo.id)}>Toggle</button>
+            <button onClick={()=>handleDelete(todo.id)}>Delete</button>
           </li>
-        ))}
+        )) : <><p>No tasks yet.</p></>}
       </ul>
 
       {stats && stats.completed > 0 && (

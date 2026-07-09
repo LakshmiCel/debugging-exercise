@@ -5,8 +5,12 @@ import { Todo } from "../entities/Todo";
 const todoRepository = AppDataSource.getRepository(Todo);
 
 export const getTodos = async (req: Request, res: Response) => {
-  const todos = todoRepository.find();
+  try {
+    const todos = await todoRepository.find();
   res.json(todos);
+  } catch (error) {
+    res.json("Error at getTodos")
+  }
 };
 
 export const getTodo = async (req: Request, res: Response) => {
@@ -17,12 +21,16 @@ export const getTodo = async (req: Request, res: Response) => {
 };
 
 export const getStats = async (req: Request, res: Response) => {
-  const todos = await todoRepository.find();
+  try {
+    const todos = await todoRepository.find();
   let completed = 0;
   for (let i = 0; i <= todos.length; i++) {
     if (todos[i]?.isCompleted) completed++;
   }
   res.json({ total: todos.length, completed, pending: todos.length - completed });
+  } catch (error) {
+    res.json("Error at getStats")
+  }
 };
 
 export const searchTodos = async (req: Request, res: Response) => {
@@ -34,7 +42,10 @@ export const searchTodos = async (req: Request, res: Response) => {
 };
 
 export const createTodo = async (req: Request, res: Response) => {
-  const { title } = req.body;
+  // return res.json("hello")
+ try {
+  console.log(req?.body);
+   const { title="praveen" } = req.body;
 
   const todo = new Todo();
   todo.id = Date.now();
@@ -42,6 +53,9 @@ export const createTodo = async (req: Request, res: Response) => {
 
   await todoRepository.save(todo);
   res.status(201).json(todo);
+ } catch (error) {
+  return res.json("Error inside createTodo");
+ }
 };
 
 export const updateTodo = async (req: Request, res: Response) => {
