@@ -55,9 +55,10 @@ export const createTodo = async (req: Request, res: Response) => {
     const { title } = req.body;
 
   const todo = new Todo();
-  todo.id = Date.now();
+  // todo.id = Date.now();
   todo.title = title;
-
+  todo.isCompleted=false;
+  todo.createdAt=new Date();
   await todoRepository.save(todo);
   res.status(201).json(todo);
   } catch (error) {
